@@ -5,6 +5,18 @@ import { StoryCategory } from '@/constants/enums'
 import type { Story } from '@/types/story'
 import { readStories, writeStories } from '@/db/story-db'
 
+function migrateStories(stories: any[]): Story[] {
+  return stories.map((story) => {
+    if (story.memberId && !story.memberIds) {
+      return { ...story, memberIds: [story.memberId] }
+    }
+    if (!story.memberIds) {
+      return { ...story, memberIds: [] }
+    }
+    return story
+  })
+}
+
 export const useStoryStore = defineStore('stories', () => {
   const stories = ref<Story[]>([])
   const activeCategory = ref<StoryCategory | 'ALL'>('ALL')
@@ -18,8 +30,15 @@ export const useStoryStore = defineStore('stories', () => {
     loading.value = true
     try {
       const stored = await readStories()
-      stories.value = stored.length ? stored : defaultStories
-      if (!stored.length) await persist()
+      if (stored.length) {
+        const migrated = migrateStories(stored)
+        const hasChanged = JSON.stringify(stored) !== JSON.stringify(migrated)
+        stories.value = migrated
+        if (hasChanged) await persist()
+      } else {
+        stories.value = defaultStories
+        await persist()
+      }
     } finally {
       loading.value = false
     }
@@ -36,7 +55,7 @@ export const useStoryStore = defineStore('stories', () => {
   }
 
   function byMember(memberId: string) {
-    return stories.value.filter((story) => story.memberId === memberId)
+    return stories.value.filter((story) => story.memberIds.includes(memberId))
   }
 
   return { stories, activeCategory, filteredStories, loading, hydrate, persist, saveStory, byMember }

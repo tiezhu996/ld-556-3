@@ -81,7 +81,7 @@ export const defaultStories: Story[] = [
   {
     id: 's-1',
     authorId: 'm-child',
-    memberId: 'm-ancestor',
+    memberIds: ['m-ancestor'],
     title: '木箱里的迁徙日记',
     content: '整理老宅时发现一本蓝布日记，记录了 1954 年举家迁往上海的路线。',
     mediaUrls: [],
@@ -92,7 +92,7 @@ export const defaultStories: Story[] = [
   {
     id: 's-2',
     authorId: 'm-father',
-    memberId: 'm-grandma',
+    memberIds: ['m-grandma'],
     title: '一幅绣了一年的牡丹',
     content: '外婆说每一针都要避开潮湿天气，那幅牡丹后来成了新家的第一件装饰。',
     mediaUrls: [],

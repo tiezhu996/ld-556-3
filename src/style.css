@@ -262,6 +262,22 @@ a {
   border-radius: 8px;
 }
 
+.story-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.member-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #325846;
+  background: #e4ede7;
+  border-radius: 10px;
+}
+
 .media-card {
   cursor: pointer;
 }

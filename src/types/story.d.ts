@@ -3,7 +3,7 @@ import type { StoryCategory } from '@/constants/enums'
 export interface Story {
   id: string
   authorId: string
-  memberId: string
+  memberIds: string[]
   title: string
   content: string
   mediaUrls: string[]
